@@ -1,0 +1,46 @@
+                               OS - Assignment 2
+
+Student: Omar Ehab Mostafa - ID: 241100589
+
+1) Linker:
+The linker runs after compilation. It combines the object files of a program
+and the libraries it uses into one executable. It resolves symbols (connects
+each function call to its definition, like hello() in file2.c to file1.c) and
+assigns final memory addresses. If a function has no definition it gives
+"undefined reference" error.
+
+2) Loader:
+The loader is part of the OS. When we run a program it reads the executable
+from disk, loads it into memory, loads the shared libraries it needs
+(like libc.so.6) and starts the program from main().
+
+3) process_creation.c:
+fork() creates a child process that is a copy of the parent. fork() returns 0
+in the child, the child's PID in the parent, and -1 if it fails. Each process
+prints its own PID using getpid().
+
+4) file1.c:
+Defines the function hello() that prints "Hello from file1!". No main().
+
+5) file2.c:
+Has main() and calls hello(). It only declares hello(); the linker connects
+it to the definition in file1.c. Compiling file2.c alone gives
+"undefined reference to hello" which shows the linker's role.
+
+6) simple_program.c:
+Prints a message. Using "ldd simple_program" shows the shared libraries the
+loader loads: linux-vdso.so.1, libc.so.6 (has printf) and
+ld-linux-x86-64.so.2 (the dynamic loader).
+
+7) Makefile:
+Automates compiling. "make" compiles all programs, "make run" runs them,
+"make ldd" shows libraries of simple_program, "make clean" deletes the
+executables.
+
+8) Process commands:
+sleep 300 &         -> run sleep in background
+jobs                -> list background jobs
+ps aux | grep sleep -> find the PID
+kill <PID>          -> stop the process
+kill -STOP <PID>    -> pause the process
+kill -CONT <PID>    -> resume the process
