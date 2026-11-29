@@ -1,6 +1,6 @@
                                OS - Assignment 2
 
-Student: Omar Ehab Mostafa - ID: 241100589
+Student: Omar Ehab Mostafa - ID: 24100589
 
 1) Linker:
 The linker runs after compilation. It combines the object files of a program
